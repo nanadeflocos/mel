@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mel</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #001f3f; /* azul escuro sólido */
+        background-repeat: no-repeat;
+        background-position: center top;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background-color: rgba(0, 0, 0, 0.7); /* semi-transparente */
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        width: 350px;
+        text-align: center;
+        color: #ffdd57; /* amarelo */
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 30px;
+        animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+
+    .login-input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ffdd57;
+        background-color: #001f3f;
+        color: #ffdd57;
+        font-size: 14px;
+    }
+
+    .login-input::placeholder {
+        color: #ffdd57aa;
+    }
+
+    .login-btn, .playlist-btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 8px;
+        background-color: #ffdd57; /* amarelo */
+        color: #001f3f; /* azul escuro */
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+
+    .login-btn:hover, .playlist-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .dica {
+        margin-top: 15px;
+        font-size: 12px;
+        color: #ffdd57;
+    }
+
+    .mel-page {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mel-page h2 {
+        color: #ffdd57; /* amarelo */
+        margin-bottom: 20px;
+    }
+
+    .mel-page p {
+        margin-bottom: 20px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container login-page">
+    <h1>Ao meu amor, que cura o meu coração todos os dias.</h1>
+    <input type="text" class="login-input" id="username" placeholder="Seu nome">
+    <input type="password" class="login-input" id="password" placeholder="Senha">
+    <button class="login-btn" onclick="login()">Entrar</button>
+    <div class="dica">Dica: pedido de namoro 💌</div>
+</div>
+
+<div class="container mel-page" id="melPage">
+    <h2>Para Mel. </h2>
+    <p>Meu amor, você ilumina meus dias e faz meu coração sorrir. 🌸</p>
+    <button class="playlist-btn" onclick="window.open('https://open.spotify.com/playlist/6a9tpfRLa5ywCK8WNnD5NB?si=PUc8p7GNSPWwI0mX8zWH3w')">Ouvir playlist 🎵</button>
+</div>
+
+<script>
+function login() {
+    const username = document.getElementById('username').value.toLowerCase();
+    const password = document.getElementById('password').value;
+
+    if(username === 'mel' && password === '1007') {
+        document.querySelector('.login-page').style.display = 'none';
+        document.getElementById('melPage').style.display = 'flex';
+    } else {
+        alert('Nome ou senha incorretos, meu bem! Pense mais um pouquinho. Eu te amo.');
+    }
+}
+</script>
+
+</body>
+</html>
